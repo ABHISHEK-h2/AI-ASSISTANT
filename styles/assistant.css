@@ -1,0 +1,212 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Poppins:wght@500;600&display=swap');
+
+/* --- Main Page Body --- */
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  /* Dark background for the page */
+  background-color: #121212;
+}
+
+/* --- Assistant Widget (Dark Mode) --- */
+.assistant-widget {
+  width: 100%;
+  max-width: 420px;
+  height: 650px;
+  border: 1px solid #333;
+  border-radius: 20px;
+  background: #1e1e1e; /* Dark background */
+  color: #e0e0e0; /* Light text */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Header Section --- */
+.assistant-header {
+  background: #2c2c2c;
+  color: #ffffff;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-bottom: 1px solid #333;
+}
+
+.assistant-header h3 {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* --- Microphone Button (Voice Feature Indicator) --- */
+.mic-button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: white;
+  /* Gentle pulse to attract attention */
+  animation: gentle-pulse 2.5s infinite ease-in-out;
+}
+.mic-button svg { width: 20px; height: 20px; }
+
+@keyframes gentle-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 5px rgba(255, 255, 255, 0.1); }
+  50% { transform: scale(1.08); box-shadow: 0 0 15px rgba(255, 255, 255, 0.3); }
+}
+
+.mic-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mic-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  animation: none; /* Stop pulsing when disabled */
+}
+
+.mic-button.recording {
+  background: #e74c3c;
+  border-color: #e74c3c;
+  animation: pulse 1.5s infinite; /* Stronger pulse for recording */
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(231, 76, 60, 0); }
+}
+
+/* --- Messages Area --- */
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: #242424;
+  scroll-behavior: smooth;
+}
+
+.messages-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message { display: flex; animation: messageSlideIn 0.4s ease-out; }
+@keyframes messageSlideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message--user { justify-content: flex-end; }
+.message--assistant { justify-content: flex-start; }
+
+.message-bubble {
+  max-width: 80%;
+  padding: 12px 18px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.message--user .message-bubble {
+  background: #3498db;
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.message--assistant .message-bubble {
+  background: #3a3a3a;
+  color: #e0e0e0;
+  border-bottom-left-radius: 5px;
+}
+
+/* --- Input Area --- */
+.input-form {
+  padding: 12px 16px;
+  background: #1e1e1e;
+  border-top: 1px solid #333;
+  flex-shrink: 0;
+}
+
+.input-group {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+#message-input {
+  flex: 1;
+  border: none;
+  background: #2c2c2c;
+  color: #e0e0e0;
+  border-radius: 22px;
+  padding: 12px 20px;
+  font-size: 15px;
+  resize: none;
+  min-height: 24px;
+  max-height: 120px;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: 'Roboto', sans-serif;
+}
+
+#message-input::placeholder {
+    color: #888;
+}
+
+#message-input:focus {
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+}
+
+/* --- Send Button (New Icon) --- */
+.send-button {
+  background: #3498db;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  color: white;
+}
+.send-button svg { 
+  width: 20px; 
+  height: 20px;
+  margin-left: -2px; /* Center the icon */
+}
+
+.send-button:hover:not(:disabled) {
+  background: #2980b9;
+  transform: translateY(-2px);
+}
+
+.send-button:disabled {
+  background: #555;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.7;
+}
+
